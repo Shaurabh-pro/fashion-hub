@@ -24,13 +24,13 @@ public class Product {
     @Column(nullable = false)
     private Double price;
     
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "INTEGER DEFAULT 0")
     private Integer quantity;
     
     @Column(nullable = false)
     private String category;
     
-    @Column(nullable = false)
+    @Column(columnDefinition = "TEXT")
     private String imageUrl;
     
     @Column(name = "created_at")

@@ -15,13 +15,13 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @Column(nullable = false, unique = true)
+    @Column(nullable = true, unique = true)
     private String razorpayPaymentId;
-    
+
     @Column(nullable = false, unique = true)
     private String razorpayOrderId;
-    
-    @Column(nullable = false)
+
+    @Column(nullable = true)
     private String razorpaySignature;
     
     @ManyToOne(fetch = FetchType.EAGER)

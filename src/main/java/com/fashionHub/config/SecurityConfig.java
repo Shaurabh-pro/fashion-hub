@@ -37,9 +37,11 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**").permitAll()
+                // Public endpoints - no authentication required
+                .requestMatchers("/api/auth/signup", "/api/auth/login").permitAll()
                 .requestMatchers("/h2-console/**").permitAll()
-                .requestMatchers("/api/products", "/api/products/**").permitAll()
+                
+                // All other endpoints require authentication
                 .anyRequest().authenticated()
             )
             .headers(headers -> headers.frameOptions(frame -> frame.disable()));
